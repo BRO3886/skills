@@ -35,9 +35,11 @@ internal/
   domain/<entity>/
   service/<entity>.go
   repository/<store>/
-  config/config.go
-  errors/errors.go
+  provider/          # external I/O adapters (push, sms, storage, llm, payment clients)
+  platform/          # cross-cutting plumbing (config, logger, monitor, server, errors, types, redact)
 ```
+
+Keep core layers (`app`, `api`, `domain`, `service`, `repository`) and domain engines at the top of `internal/`. Once a repo grows past a handful of packages, group external SDK/I/O adapters under `internal/provider/` and cross-cutting plumbing under `internal/platform/` instead of dumping 20+ flat folders directly into `internal/`. Neither `provider/` nor `platform/` may import `api`, `service`, or `repository`.
 
 - Packages are short, lowercase, singular words such as `api`, `config`, `service`, and `dto`.
 - Types and exported functions use PascalCase. Unexported identifiers use camelCase. Variables stay short and contextual.
