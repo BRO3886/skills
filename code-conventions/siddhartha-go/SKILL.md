@@ -9,8 +9,8 @@ Use this skill to apply conventions extracted from Siddhartha's production Go pr
 
 ## Apply the skill
 
-1. **Inspect before prescribing.** Read the repository instructions, current architecture, and nearby code. An established local convention wins unless the task explicitly changes it.
-2. **Classify the task.** Use the reference router below. Read only the references needed for the current branch.
+1. **Inspect before prescribing.** Read the repository instructions, current architecture, and nearby code. An established local convention wins unless the task explicitly changes it, violates a structural invariant, or copies a legacy package being replaced.
+2. **Classify the task.** Use the reference router below. Read only the references needed for the current branch, and re-check the router whenever a session pivots to a new concern (for example, adding feature flags or concurrency mid-session).
 3. **Define the contract first.** State result semantics, error semantics, dependency boundaries, lifecycle ownership, and verification before choosing an implementation.
 4. **Implement a vertical slice.** Make the smallest coherent change that crosses every required layer. Do not build one horizontal layer across the whole system before proving the end-to-end path.
 5. **Verify every consumer.** Run the repository's canonical checks and the branch-specific checks below. Inspect callers, configuration readers, schemas, jobs, and shutdown paths affected by the change.

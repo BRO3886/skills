@@ -21,11 +21,14 @@ Detailed rules and code examples for project structure, architecture, errors, AP
 
 ## Project structure and naming
 
-Keep application code inside `internal/`. Root-level Go code is limited to `cmd/` entry points and an optional `embed.go`.
+Keep application Go packages inside `internal/`. Root-level Go code is limited to `cmd/` entry points and thin `embed.go` packages. Non-Go config and contract files meant for PR review (OpenAPI specs, capability/feature YAML, remote configs) belong at repo root or a top-level `configs/` or `api/` directory and are embedded from there via `embed.go` — never buried under `internal/<pkg>/`.
 
 ```text
+api/openapi.yaml + api/spec.go
+configs/capabilities.yaml + configs/embed.go
 cmd/<app>/main.go
 internal/
+  app/app.go
   api/v1/
   api/dto/
   api/router.go
@@ -41,7 +44,7 @@ internal/
 - Enums include a named type, constants, a `String()` method, and a `Parse*()` constructor.
 - Incoming conversions use `from*`; outgoing conversions use `to*`.
 - Interfaces have concept names without an `I` prefix. Implementations are unexported when callers only need the interface.
-- Files use lowercase names and underscores for multiple words. Keep one domain entity per file in each layer.
+- Files use lowercase names and underscores for multiple words. Keep one domain entity per file in `domain/`, `service/`, and `repository/`. For small utility or subsystem packages (under ~300 lines), keep related code in 1–2 files rather than splitting every type into a 20–40 line micro-file.
 
 ---
 
@@ -121,7 +124,7 @@ The service is a public interface with an unexported struct; the constructor ret
 
 ## Dependency injection (Uber Fx)
 
-Every constructor is registered with `fx.Provide`. When a struct has many deps, use `fx.In` parameter objects.
+Every constructor is registered with `fx.Provide`. When a constructor takes more than ~6 dependencies, group them in an `fx.In` parameter struct instead of a long positional list.
 
 ```go
 type RepositoryParams struct {
@@ -136,7 +139,7 @@ func NewExpenseRepository(p RepositoryParams) expense.Repository {
 }
 ```
 
-Wire everything in `main.go`:
+Wire everything in `internal/app/app.go` (keeping `cmd/<app>/main.go` under ~30 lines):
 
 ```go
 fx.New(
