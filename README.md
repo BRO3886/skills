@@ -16,13 +16,13 @@ Prepare and file an Indian income-tax return from one local intake directory. It
 #### `youtube-transcript-research`
 Research a topic by reading the transcripts of many YouTube videos instead of watching them. A coordinator searches and curates a video set on metadata, then fans out one subagent per angle to pull transcripts, read them, and return cited findings. This variant uses **gog** (YouTube Data API, OAuth) for the search ranking; metrics and captions come from `yt-dlp` (no extra API quota).
 
-- Requires: [`gog`](https://github.com/openclaw/gogcli) on PATH + OAuth'd, `GOG_ACCOUNT` set, and `uv` (for `uvx yt-dlp`).
+- Requires: [`gog`](https://github.com/openclaw/gogcli) on PATH + OAuth'd, `GOG_ACCOUNT` set, `uv` (for `uvx yt-dlp`), and `python3`.
 - If you don't have gog, use `youtube-transcript-research-dlp` below.
 
 #### `youtube-transcript-research-dlp`
-Same pipeline, but the search runs on `yt-dlp` too — **no API key, no account, no quota**. The zero-setup variant: with `uv` installed it works immediately. This is the one to grab if you just want it to run.
+Same pipeline, but the search runs on `yt-dlp` too — **no API key, no account, no quota**. The zero-setup variant: with `uv` and `python3` installed it works immediately. This is the one to grab if you just want it to run.
 
-- Requires: `uv` only (the scripts call `uvx yt-dlp@latest`).
+- Requires: `uv` (the scripts call `uvx yt-dlp@latest`) and `python3`.
 
 #### `youtube-vault-note`
 Turn a single YouTube video into a markdown note in your notes vault — a note designed to **replace watching the video**. Pulls the original-language transcript (with per-minute timestamp markers for jumping back in), distils key points and any frameworks at actionable depth, searches your vault for notes the video connects to, writes a personalized first-person "why this matters to me" section with inline wikilinks, and ends with an honest watch/skip verdict. Vault-agnostic: resolves the vault from `$OBSIDIAN_VAULT`/`$VAULT_PATH`, the cwd, or by asking once.
