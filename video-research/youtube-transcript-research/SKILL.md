@@ -46,7 +46,7 @@ This skill uses **gog** (YouTube Data API, OAuth) for the search step, for peopl
    ```bash
    bash <SKILL_DIR>/scripts/video-metrics.sh <id> [<id> ...]
    ```
-   Attach `channel_follower_count`, `upload_date`, `ai_disclosure` and `course_funnel` to each read-list entry. These are context for the reader too: never drop a video on them here. They decide what a video may be used for in Phase 3, not whether it gets read.
+   Attach the `title` and `channel` from the search output plus `channel_follower_count`, `upload_date`, `ai_disclosure` and `course_funnel` to each read-list entry. These are context for the reader too: never drop a video on them here. They decide what a video may be used for in Phase 3, not whether it gets read.
 
 ### Phase 2 — Fan out: one subagent per angle (parallel)
 
@@ -56,7 +56,7 @@ Spawn one subagent per angle, each handed its assigned read-list (videoIds + the
 You are researching ONE angle: "<angle>". Work the task directly — do NOT run
 any session-init, onboarding, or setup routines; just do the research.
 
-Read-list (video_id | views | clickbait? | channel_subscribers | upload_date | ai_disclosure | course_funnel):
+Read-list (video_id | title | channel | channel_subscribers | views | upload_date | clickbait? | ai_disclosure | course_funnel):
 <the curated list for this angle>
 
 For each video, pull the cleaned transcript in one step:
@@ -82,8 +82,10 @@ days" video whose own transcript admits it takes weeks).
 
 PROVENANCE. Correct content is not the same as a trustworthy source, so judge
 the source separately. For EVERY video write one provenance line that answers:
-- presenter: a named person (who, and their role if stated) or anonymous. A
-  channel name is not a named person.
+- presenter: a named person (who, and their role if stated) or anonymous. Check
+  the title and channel as well as the transcript: people on their own channel
+  often never say their name, so a channel named after a real person names the
+  presenter. A brand, topic or persona channel name does not.
 - evidence: first-hand (real runs, production experience, their own system or
   paper) or summarising others.
 - numbers: from a real system, from a toy or fictional one, or none. "Real runs"
@@ -98,7 +100,8 @@ Then assign exactly one tier. Check in this order, the first match wins:
 2. Unverified: any one of these is enough: anonymous or synthetic voice, a tiny
    channel (under about 1000 subscribers), numbers that come only from a toy or
    fictional setup, or a video that is mainly a funnel.
-3. Secondary: a named explainer who cites sources.
+3. Secondary: a named person or established organisation explaining work that is
+   not their own, or giving general advice without showing first-hand evidence.
 If none fits, use Unverified.
 
 Reading the metadata: ai_disclosure=yes means the title or description mentions a
@@ -109,6 +112,11 @@ the transcript. A missing or NA field is unknown: judge from the transcript.
 
 An Unverified video is still worth reading and citing as corroboration, but never
 recommend it as a top pick, something to watch, or a spec to build from.
+For a Primary or Secondary video, decide on what it does cover. Covering only
+part of the angle, a vendor's perspective or some dated examples are caveats to
+state, not reasons to hold it back: the coordinator combines several videos. Do
+hold it back if it is off the angle, wrong on something central, or mostly
+promotion.
 
 Return: key insights, each with a (title + URL + views + tier) citation, the
 provenance line for each video, and a flag on anything that reads as marketing

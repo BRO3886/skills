@@ -35,7 +35,9 @@ AI = re.compile(r"""
   | \b(?:narrated|voiced|generated)\s(?:by|with|using)\s(?:an?\s)?ai\b
   | \b(?:synthetic|synthesi[sz]ed)\s(?:voice|voices|speech|narration)\b
   | \b(?:voice|narration)\ssynthesi[sz]ed\b | \bspeech\ssynthesis\b
-  | \bvoice[- ]?overs?\b
+  | \bvoice[- ]?overs?\b | \bmurf(?:\.|\s)?ai\b
+  | \b(?:voices?|narration)\b[^.\n]{0,30}\b(?:made|created|produced)\s(?:by|with|using)\s(?:an?\s)?ai\b
+  | \bai[- ]assisted\s(?:voice|narration)\b
 """, re.I | re.X)
 
 FUNNEL = re.compile(r"""
